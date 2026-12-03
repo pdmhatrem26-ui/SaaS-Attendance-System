@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cloud Attendance System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 25px;
+            color: #1e293b;
+        }
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+        h1 { color: #2563eb; }
+        .cards {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            flex: 1;
+            min-width: 130px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+        .card h2 { color: #2563eb; }
+        .panel {
+            background: white;
+            margin-top: 22px;
+            padding: 20px;
+            border-radius: 12px;
+        }
+        input {
+            padding: 11px;
+            margin: 5px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        button {
+            padding: 10px 14px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+            margin: 3px;
+        }
+        .add { background: #2563eb; }
+        .yes { background: #16a34a; }
+        .no { background: #dc2626; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th { background: #eff6ff; }
+        .status { font-weight: bold; }
+        @media(max-width: 600px) {
+            body { padding: 10px; }
+            table { font-size: 12px; }
+            th, td { padding: 7px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Student Attendance System</h1>
+    <p>Cloud-based attendance management application</p>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Total Students</h3>
+            <h2>{{ students|length }}</h2>
+        </div>
+        <div class="card">
+            <h3>Present</h3>
+            <h2>{{ present }}</h2>
+        </div>
+        <div class="card">
+            <h3>Absent</h3>
+            <h2>{{ absent }}</h2>
+        </div>
+        <div class="card">
+            <h3>Attendance</h3>
+            <h2>{{ percentage }}%</h2>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>Add New Student</h2>
+        <form action="/add" method="POST">
+            <input type="text" name="name"
+                   placeholder="Student Name" required>
+            <input type="text" name="roll"
+                   placeholder="Roll Number" required>
+            <button class="add" type="submit">Add Student</button>
+        </form>
+    </div>
+
+    <div class="panel">
+        <h2>Student Attendance Records</h2>
+        <table>
+            <tr>
+                <th>Roll No.</th>
+                <th>Name</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            {% for student in students %}
+            <tr>
+                <td>{{ student.roll }}</td>
+                <td>{{ student.name }}</td>
+                <td class="status">{{ student.status }}</td>
+                <td>
+                    <a href="/mark/{{ student.id }}/Present">
+                        <button class="yes">Present</button>
+                    </a>
+                    <a href="/mark/{{ student.id }}/Absent">
+                        <button class="no">Absent</button>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <p style="text-align:center; color:gray;">
+        SaaS Practical | Hosted on Render Cloud
+    </p>
+</div>
+</body>
+</html>
